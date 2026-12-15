@@ -2,11 +2,35 @@ import Foundation
 
 /// Identifiers shared by the app and the widget extension.
 public enum SharedConfig {
-    /// Read from the `DTAppGroupIdentifier` Info.plist key (set from the
-    /// APP_GROUP_ID build setting), so it can be changed in one place.
-    public static var appGroupID: String {
+    /// The App Group this build was configured with: the `DTAppGroupIdentifier`
+    /// Info.plist key, set from the APP_GROUP_ID build setting.
+    public static var configuredAppGroupID: String {
         (Bundle.main.object(forInfoDictionaryKey: "DTAppGroupIdentifier") as? String)
             .flatMap { $0.isEmpty ? nil : $0 } ?? "group.com.calendar1000.daytracker"
+    }
+
+    /// App Groups granted by the provisioning profile the app was signed with.
+    /// Sideloading tools often rename groups (e.g. append the team ID), so the
+    /// configured name may not be the one that actually works.
+    public static let provisionedAppGroups: [String] = ProvisioningProfile.appGroups(in: Bundle.main)
+
+    /// The App Group actually used: the first candidate whose container is
+    /// reachable, preferring groups from the signing profile that resemble
+    /// the configured one. Both the app and the widget resolve it the same way.
+    public static let appGroupID: String = resolveAppGroup(configured: configuredAppGroupID,
+                                                           provisioned: provisionedAppGroups) {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil
+    }
+
+    static func resolveAppGroup(configured: String, provisioned: [String], isReachable: (String) -> Bool) -> String {
+        let stem = configured.lowercased()
+        let ranked = provisioned.sorted { a, b in
+            let sa = a.lowercased().contains(stem) || stem.contains(a.lowercased())
+            let sb = b.lowercased().contains(stem) || stem.contains(b.lowercased())
+            return sa && !sb
+        }
+        let candidates = [configured] + ranked
+        return candidates.first(where: isReachable) ?? ranked.first ?? configured
     }
 
     public static let urlScheme = "daytracker"
@@ -77,6 +101,27 @@ public enum SharedStore {
         let dec = JSONDecoder()
         dec.dateDecodingStrategy = .iso8601
         return try? dec.decode(WidgetSnapshot.self, from: data)
+    }
+}
+
+/// Reads entitlements from the `embedded.mobileprovision` a signer puts in
+/// the bundle (the app's, or the widget extension's own).
+public enum ProvisioningProfile {
+    public static func appGroups(in bundle: Bundle) -> [String] {
+        guard let url = bundle.url(forResource: "embedded", withExtension: "mobileprovision"),
+              let data = try? Data(contentsOf: url) else { return [] }
+        return appGroups(fromProfileData: data)
+    }
+
+    /// The profile is a CMS-signed blob with an XML plist inside.
+    public static func appGroups(fromProfileData data: Data) -> [String] {
+        guard let start = data.range(of: Data("<?xml".utf8)),
+              let end = data.range(of: Data("</plist>".utf8), in: start.lowerBound..<data.endIndex) else { return [] }
+        let plistData = data.subdata(in: start.lowerBound..<end.upperBound)
+        guard let plist = try? PropertyListSerialization.propertyList(from: plistData, format: nil) as? [String: Any],
+              let entitlements = plist["Entitlements"] as? [String: Any],
+              let groups = entitlements["com.apple.security.application-groups"] as? [String] else { return [] }
+        return groups
     }
 }
 

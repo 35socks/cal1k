@@ -41,7 +41,7 @@ struct TodayWidgetView: View {
                 .widgetURL(DeepLink.today.url)
         case .noSharedData:
             MessageView(symbol: "exclamationmark.triangle", title: "Can't read schedule",
-                        message: "App Groups are unavailable in this install.")
+                        message: "No App Group in this install. See Day Tracker › Settings › Widgets.")
                 .widgetURL(DeepLink.today.url)
         case .ready:
             switch family {

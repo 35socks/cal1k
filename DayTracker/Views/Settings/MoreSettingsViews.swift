@@ -110,6 +110,15 @@ struct WidgetSettingsView: View {
             }
             Section {
                 LabeledContent("Shared data", value: SharedStore.isAppGroupAvailable ? "Connected" : "Unavailable")
+                LabeledContent("App Group in use") {
+                    Text(SharedConfig.appGroupID).font(.footnote).textSelection(.enabled)
+                }
+                LabeledContent("Groups from signing") {
+                    Text(SharedConfig.provisionedAppGroups.isEmpty ? "None found" : SharedConfig.provisionedAppGroups.joined(separator: "\n"))
+                        .font(.footnote)
+                        .multilineTextAlignment(.trailing)
+                        .textSelection(.enabled)
+                }
                 if let error = WidgetSync.lastError {
                     Text(error).font(.footnote).foregroundStyle(.red)
                 }
@@ -121,7 +130,9 @@ struct WidgetSettingsView: View {
                 if SharedStore.isAppGroupAvailable {
                     Text("Widgets refresh at each class change and whenever you edit your schedule. iOS may delay updates slightly to save battery.")
                 } else {
-                    Text("The App Group isn't available in this build, so widgets can't read your schedule. This happens when a signing service removes App Group entitlements — see the README for details.")
+                    Text(SharedConfig.provisionedAppGroups.isEmpty
+                         ? "Your signing tool didn't give this install an App Group, so widgets can't read your schedule. The app itself works normally. Re-sign with a tool that keeps App Groups (for example SideStore or AltStore), or try the “adhoc-entitlements” IPA."
+                         : "The signing profile lists an App Group, but its container couldn't be opened. Make sure the widget was signed with the same profile, then reinstall.")
                 }
             }
             Section("How to add") {

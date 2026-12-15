@@ -279,4 +279,34 @@ final class ScheduleEngineTests: XCTestCase {
         let back = try dec.decode(WidgetSnapshot.self, from: enc.encode(snap))
         XCTAssertEqual(back.data, data)
     }
+
+    func testProvisioningProfileGroups() {
+        let xml = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+        <plist version="1.0"><dict><key>Entitlements</key><dict>
+        <key>com.apple.security.application-groups</key>
+        <array><string>group.com.calendar1000.daytracker.ABCDE12345</string></array>
+        </dict></dict></plist>
+        """
+        var blob = Data([0x30, 0x82, 0x01, 0x00])
+        blob.append(Data(xml.utf8))
+        blob.append(Data([0x00, 0xA0, 0x82]))
+        XCTAssertEqual(ProvisioningProfile.appGroups(fromProfileData: blob), ["group.com.calendar1000.daytracker.ABCDE12345"])
+        XCTAssertEqual(ProvisioningProfile.appGroups(fromProfileData: Data("nothing".utf8)), [])
+    }
+
+    func testAppGroupResolution() {
+        let configured = "group.com.calendar1000.daytracker"
+        // Signer renamed the group: use the renamed one.
+        let renamed = "group.com.calendar1000.daytracker.ABCDE12345"
+        XCTAssertEqual(SharedConfig.resolveAppGroup(configured: configured, provisioned: ["group.other", renamed],
+                                                    isReachable: { $0 == renamed }), renamed)
+        // Configured one works: keep it.
+        XCTAssertEqual(SharedConfig.resolveAppGroup(configured: configured, provisioned: [renamed],
+                                                    isReachable: { _ in true }), configured)
+        // Nothing reachable: prefer the similar provisioned name.
+        XCTAssertEqual(SharedConfig.resolveAppGroup(configured: configured, provisioned: ["group.other", renamed],
+                                                    isReachable: { _ in false }), renamed)
+    }
 }

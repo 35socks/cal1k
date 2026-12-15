@@ -1,0 +1,165 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Also publish a GitHub Release with the IPA"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SCHEME: DayTracker
+  APP_NAME: DayTracker
+  WIDGET_NAME: DayTrackerWidgets
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Generate Xcode project
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen generate
+
+      - name: Unit tests (DayCore)
+        run: swift test --package-path Packages/DayCore
+
+      - name: Resolve Swift packages
+        run: xcodebuild -resolvePackageDependencies -project DayTracker.xcodeproj -scheme "$SCHEME"
+
+      - name: Build app + widget extension (Release, no code signing)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project DayTracker.xcodeproj \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build.log | grep -E "^(\*\*|error|warning: .*DayTracker)|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build.log || { tail -n 200 build.log; exit 1; }
+
+      - name: Package unsigned IPA
+        id: package
+        run: |
+          set -euo pipefail
+          APP="build/Build/Products/Release-iphoneos/${APP_NAME}.app"
+          APPEX="$APP/PlugIns/${WIDGET_NAME}.appex"
+          test -d "$APP" || { echo "::error::$APP not found"; exit 1; }
+          test -d "$APPEX" || { echo "::error::Widget extension missing from $APP/PlugIns"; exit 1; }
+
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Info.plist")
+          BUILD=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$APP/Info.plist")
+          NAME="${APP_NAME}-${VERSION}-${BUILD}"
+
+          rm -rf dist && mkdir -p dist/Payload
+          cp -R "$APP" dist/Payload/
+          # Strip any leftover signature so the IPA is genuinely unsigned.
+          find dist/Payload -name "_CodeSignature" -type d -prune -exec rm -rf {} +
+          (cd dist && zip -qry "${NAME}-unsigned.ipa" Payload)
+
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "### Build $NAME" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          (cd dist && unzip -l "${NAME}-unsigned.ipa" | grep -E "Info.plist|${WIDGET_NAME}|${APP_NAME}$" | head -20) >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify IPA contents
+        run: |
+          set -euo pipefail
+          cd dist
+          IPA=$(ls *-unsigned.ipa)
+          unzip -l "$IPA" | grep -q "Payload/${APP_NAME}.app/${APP_NAME}$" || { echo "::error::App binary missing"; exit 1; }
+          unzip -l "$IPA" | grep -q "Payload/${APP_NAME}.app/PlugIns/${WIDGET_NAME}.appex/${WIDGET_NAME}$" || { echo "::error::Widget binary missing"; exit 1; }
+          rm -rf check && mkdir check && unzip -q "$IPA" -d check
+          APP="check/Payload/${APP_NAME}.app"
+          echo "App bundle id:    $(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")"
+          echo "Widget bundle id: $(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/PlugIns/${WIDGET_NAME}.appex/Info.plist")"
+          echo "Widget point:     $(/usr/libexec/PlistBuddy -c 'Print NSExtension:NSExtensionPointIdentifier' "$APP/PlugIns/${WIDGET_NAME}.appex/Info.plist")"
+          lipo -info "$APP/${APP_NAME}"
+          # No bundle signature may be present. (The linker may still stamp an
+          # ad-hoc "linker-signed" marker on Mach-O files; that is not a
+          # certificate signature and is replaced by any signing service.)
+          if find "$APP" -name "_CodeSignature" | grep -q .; then echo "::error::Bundle contains a code signature"; exit 1; fi
+          echo "Unsigned bundle: OK"
+          codesign -dv "$APP/${APP_NAME}" 2>&1 | grep -E "Signature|flags" || echo "No signature on main binary"
+
+          rm -rf check
+
+      - name: Ad-hoc variant with embedded entitlements (optional)
+        # Some signing tools copy entitlements from the binary. An unsigned
+        # binary carries none, so App Groups (needed by the widget) can be
+        # lost. This variant is ad-hoc signed ("-", no certificate) purely to
+        # embed the entitlements; it still has to be re-signed to install.
+        run: |
+          set -euo pipefail
+          NAME="${{ steps.package.outputs.name }}"
+          GROUP=$(grep -E "^\s+APP_GROUP_ID:" project.yml | head -1 | awk '{print $2}')
+          rm -rf adhoc && mkdir -p adhoc && cp -R dist/Payload adhoc/
+          APP="adhoc/Payload/${APP_NAME}.app"
+          for ENT in DayTracker/Resources/DayTracker.entitlements Widgets/DayTrackerWidgets.entitlements; do
+            sed "s/\$(APP_GROUP_ID)/${GROUP}/" "$ENT" > "adhoc/$(basename "$ENT")"
+          done
+          codesign --force --sign - --entitlements adhoc/DayTrackerWidgets.entitlements --timestamp=none "$APP/PlugIns/${WIDGET_NAME}.appex"
+          codesign --force --sign - --entitlements adhoc/DayTracker.entitlements --timestamp=none "$APP"
+          codesign -d --entitlements - "$APP" 2>/dev/null | head -20 || true
+          (cd adhoc && zip -qry "../dist/${NAME}-adhoc-entitlements.ipa" Payload)
+
+      - name: Upload IPA artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: dist/*.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('build-{0}', github.run_number) }}
+          name: ${{ steps.package.outputs.name }}
+          files: dist/*.ipa
+          body: |
+            Unsigned build of Day Tracker (app + Home Screen widget extension).
+            It must be signed by a sideloading/signing service before iOS will install it — see README.md.
+            `*-unsigned.ipa` is the plain unsigned IPA. `*-adhoc-entitlements.ipa` carries the App Group entitlement for signing tools that read entitlements from the binary.

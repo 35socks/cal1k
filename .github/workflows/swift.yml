@@ -1,0 +1,31 @@
+# This workflow will build a Swift project
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-swift
+#
+# Builds and tests the DayCore Swift package (the scheduling engine shared by
+# the app and the widget). The repo root has no Package.swift, so every
+# command points at Packages/DayCore. The iOS app + unsigned IPA are built by
+# build.yml.
+
+name: Swift
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Select Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+    - name: Build
+      run: swift build -v --package-path Packages/DayCore
+    - name: Run tests
+      run: swift test -v --package-path Packages/DayCore

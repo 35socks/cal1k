@@ -1,0 +1,786 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09999253110FE7C89B1A51B1 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0C582E160565BD5EF01B8C /* Theme.swift */; };
+		1B403CD7E8BCA833C1ACBD0A /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DAD66562DD355BC472E237C /* AppSettings.swift */; };
+		1C94F6F36A41B745C1A4F2C0 /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F8F63663CF83B6CDA3AEDE /* ExportService.swift */; };
+		272631B55E80A871763169EC /* DayTrackerWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8542E189E462CA96C62FDB03 /* DayTrackerWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2C11004149471558AD66A0FE /* ChecklistSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2359931B5E086B743F1DCC8 /* ChecklistSection.swift */; };
+		2F29E104D77BE693452B7C6C /* WeekScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6510D6D7454199EAE0165ECD /* WeekScheduleView.swift */; };
+		3F34DE9B437B57A45A3AA503 /* DayCore in Frameworks */ = {isa = PBXBuildFile; productRef = FCC1E7D90131664EB7A0D5BD /* DayCore */; };
+		40B813755CE108D138C8643F /* TimetableEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83313EA67240BA150D3690CC /* TimetableEditorView.swift */; };
+		473FAA68A6035DA71B1D345E /* WidgetSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A782C2ADD1E6216B57968D /* WidgetSync.swift */; };
+		4B75CE36EB9AA5FE5E359A37 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 698AD0B1AF3713A186A15605 /* RootView.swift */; };
+		4DF4A7FC35E42DF9D840F22F /* MoreSettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30DC35D76747635434792E48 /* MoreSettingsViews.swift */; };
+		581E1AC058ADDA23228D437F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 75BE205B853F85E8B6C4B373 /* SwiftUI.framework */; };
+		5CD3B725848993EF1AE1DB2C /* Router.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03396AD2A74CA5EE9D10E4C0 /* Router.swift */; };
+		5F1F9FB57687F7ABBEF4C036 /* OccurrenceEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF88C42547B79A394CA158EA /* OccurrenceEditorView.swift */; };
+		60994E4AA99237F83958221D /* SubEventEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C78CAB1E973BD284464053 /* SubEventEditorView.swift */; };
+		6E85B52B7AC623EF5E609A6E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 22E301616C499E2D11E34DA3 /* Assets.xcassets */; };
+		747AB6F3AFB496C74514A257 /* TimelineViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9677DA5B409BE2FE305D08 /* TimelineViews.swift */; };
+		7A30A275EC27116C509F7EC0 /* ActivityDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0522A761C6BB81378F2BE /* ActivityDetailView.swift */; };
+		7E7A56AC75F6AAF017A52FF4 /* ScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBEB8625356D947F8C36B7A /* ScheduleView.swift */; };
+		8755CD1212E21499EAF32770 /* ActivitiesListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334134C12F0BA78679DEA4B2 /* ActivitiesListModel.swift */; };
+		88BFE808C148834983DF4A06 /* CalendarSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBEB40800DABA10EA95F014C /* CalendarSyncService.swift */; };
+		8A50A0810FB381992ACADDB7 /* WeekLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB67A3538CC5426C99F6A89B /* WeekLayout.swift */; };
+		900E425F2EAE2FE31722D2A6 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAC3D6A6117D10445C79567F /* TodayView.swift */; };
+		9A1092B2AD9A798846E4579B /* ClassOccurrenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90C64EAF9182677B98BF85A5 /* ClassOccurrenceView.swift */; };
+		9C576B09DAC632DF15754C55 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0A4982702E9B8436AE74B6 /* NotificationService.swift */; };
+		9E48FE119BCB24B3AE6DB9F4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7E2125A7E0877C1AFE22FF5 /* SettingsView.swift */; };
+		9F090CB55CBCEFF192FD045F /* DayTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5499D80A37045C1339A2CEF /* DayTrackerApp.swift */; };
+		A2E0EC1B5CADF3A7C336201D /* ClassEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E03CB1A655E850122F0B031 /* ClassEditorView.swift */; };
+		B492099720069823726D05C8 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66B9EB6FDF6494DBF3A677F2 /* Models.swift */; };
+		BB4CE601F1A000AB9C6581DB /* TodayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 089EBF80DAB82E237D9A2903 /* TodayWidget.swift */; };
+		BBCD22CA5A3A4DFBF281FBA2 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA1C885A9938E149607B8A7 /* Store.swift */; };
+		C12B83E5D5A85C500B2E7E27 /* TodaySummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E85D3A585CD56642DB9A30 /* TodaySummary.swift */; };
+		C2DA672A4AD12E72A0B36776 /* ActivitiesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E838C86DB816AF39783CD8D4 /* ActivitiesView.swift */; };
+		CA51A0A13E57E87BD04C6628 /* MonthScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A1639FF2E67461C63E488F8 /* MonthScheduleView.swift */; };
+		CC42210FECFC50D027EFFB64 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9B95E5FAFFE844B68C57F936 /* Assets.xcassets */; };
+		D397A75418306FF389DA72B6 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F0B0E4D5BA7109FF5902B01 /* Components.swift */; };
+		DB8A04E9A10FF9C98B7A044E /* CalendarSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE1335732D863A0FB89DC461 /* CalendarSettingsView.swift */; };
+		DFE5C52493266537F462EF7B /* ActivityEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9693D0550EEE98CE292F93E3 /* ActivityEditorView.swift */; };
+		E7CAE7BBEA4EF830D8556BDA /* TodayWidgetProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36EF466A002EFEB373E9DCF5 /* TodayWidgetProvider.swift */; };
+		E8A5F5FC7DC91B1D403FBB22 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B889CFED0D537D49E6D3D4E9 /* WidgetKit.framework */; };
+		EF771A31BD2C2A985523368E /* DayCore in Frameworks */ = {isa = PBXBuildFile; productRef = D059058DFE2A1BE4D097AD82 /* DayCore */; };
+		F9B44E965E5F58CD7A6868BA /* DayScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435D0D62D30ABE4B3D564E9C /* DayScheduleView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3B6830F245D17ADAB20AF339 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3BA489BEC1734936846805FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4F5E907B023F83E3AC7A3763;
+			remoteInfo = DayTrackerWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A210016AEFAD94995B9A8C57 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				272631B55E80A871763169EC /* DayTrackerWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03396AD2A74CA5EE9D10E4C0 /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
+		089EBF80DAB82E237D9A2903 /* TodayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayWidget.swift; sourceTree = "<group>"; };
+		0F0B0E4D5BA7109FF5902B01 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		10E85D3A585CD56642DB9A30 /* TodaySummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodaySummary.swift; sourceTree = "<group>"; };
+		1FA0522A761C6BB81378F2BE /* ActivityDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityDetailView.swift; sourceTree = "<group>"; };
+		1FBEB8625356D947F8C36B7A /* ScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleView.swift; sourceTree = "<group>"; };
+		22E301616C499E2D11E34DA3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2EE72CF76DC168145DD92756 /* DayCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DayCore; path = Packages/DayCore; sourceTree = SOURCE_ROOT; };
+		30DC35D76747635434792E48 /* MoreSettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreSettingsViews.swift; sourceTree = "<group>"; };
+		334134C12F0BA78679DEA4B2 /* ActivitiesListModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivitiesListModel.swift; sourceTree = "<group>"; };
+		36EF466A002EFEB373E9DCF5 /* TodayWidgetProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayWidgetProvider.swift; sourceTree = "<group>"; };
+		381DB5101E02184415EC6B91 /* DayTrackerWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DayTrackerWidgets.entitlements; sourceTree = "<group>"; };
+		3DAD66562DD355BC472E237C /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		435D0D62D30ABE4B3D564E9C /* DayScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayScheduleView.swift; sourceTree = "<group>"; };
+		56F8F63663CF83B6CDA3AEDE /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
+		5A9677DA5B409BE2FE305D08 /* TimelineViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineViews.swift; sourceTree = "<group>"; };
+		6510D6D7454199EAE0165ECD /* WeekScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekScheduleView.swift; sourceTree = "<group>"; };
+		66B9EB6FDF6494DBF3A677F2 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		698AD0B1AF3713A186A15605 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		6A1639FF2E67461C63E488F8 /* MonthScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthScheduleView.swift; sourceTree = "<group>"; };
+		6B0A4982702E9B8436AE74B6 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		74A782C2ADD1E6216B57968D /* WidgetSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSync.swift; sourceTree = "<group>"; };
+		75BE205B853F85E8B6C4B373 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		76BC909EE8214269CC8A60FC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7E49AF03C719B205B053C850 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		83313EA67240BA150D3690CC /* TimetableEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimetableEditorView.swift; sourceTree = "<group>"; };
+		8542E189E462CA96C62FDB03 /* DayTrackerWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DayTrackerWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E03CB1A655E850122F0B031 /* ClassEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassEditorView.swift; sourceTree = "<group>"; };
+		90C64EAF9182677B98BF85A5 /* ClassOccurrenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassOccurrenceView.swift; sourceTree = "<group>"; };
+		9693D0550EEE98CE292F93E3 /* ActivityEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityEditorView.swift; sourceTree = "<group>"; };
+		9B95E5FAFFE844B68C57F936 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A5499D80A37045C1339A2CEF /* DayTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayTrackerApp.swift; sourceTree = "<group>"; };
+		B889CFED0D537D49E6D3D4E9 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		BAA1C885A9938E149607B8A7 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		BE1335732D863A0FB89DC461 /* CalendarSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSettingsView.swift; sourceTree = "<group>"; };
+		C421F414B8CDDD2349C4303E /* DayTracker.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DayTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAC3D6A6117D10445C79567F /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		D9C78CAB1E973BD284464053 /* SubEventEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubEventEditorView.swift; sourceTree = "<group>"; };
+		DB0C582E160565BD5EF01B8C /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		E2359931B5E086B743F1DCC8 /* ChecklistSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistSection.swift; sourceTree = "<group>"; };
+		E51A9EF6F9427B0566A13BAD /* DayTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DayTracker.entitlements; sourceTree = "<group>"; };
+		E838C86DB816AF39783CD8D4 /* ActivitiesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivitiesView.swift; sourceTree = "<group>"; };
+		EB67A3538CC5426C99F6A89B /* WeekLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekLayout.swift; sourceTree = "<group>"; };
+		F7E2125A7E0877C1AFE22FF5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		FBEB40800DABA10EA95F014C /* CalendarSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSyncService.swift; sourceTree = "<group>"; };
+		FF88C42547B79A394CA158EA /* OccurrenceEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OccurrenceEditorView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		31965BEB3EB9D11706A944FD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF771A31BD2C2A985523368E /* DayCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A71A326337FC2E03D5108DD8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F34DE9B437B57A45A3AA503 /* DayCore in Frameworks */,
+				E8A5F5FC7DC91B1D403FBB22 /* WidgetKit.framework in Frameworks */,
+				581E1AC058ADDA23228D437F /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000CE754F19AAE18782EA95C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				66B9EB6FDF6494DBF3A677F2 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		0FA14C8152B0437E23BA39EE /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				334134C12F0BA78679DEA4B2 /* ActivitiesListModel.swift */,
+				10E85D3A585CD56642DB9A30 /* TodaySummary.swift */,
+				EB67A3538CC5426C99F6A89B /* WeekLayout.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		0FC126932134741FC3DF074E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B7D527580C89F759A400FACB /* Activities */,
+				1EDA745BBFAFFE243B4A4CD9 /* Components */,
+				E044EBA33CCF93D495FE8354 /* Details */,
+				4052BCCA90791C5C0DE9796F /* Editors */,
+				7BDC23A946BBF3482EAC88F6 /* Schedule */,
+				4E13F4982ECF03D2C42186B2 /* Settings */,
+				E93DABC6DECC9DEB18F7FA16 /* Today */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		1EDA745BBFAFFE243B4A4CD9 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				0F0B0E4D5BA7109FF5902B01 /* Components.swift */,
+				DB0C582E160565BD5EF01B8C /* Theme.swift */,
+				5A9677DA5B409BE2FE305D08 /* TimelineViews.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		401BF062CCD500B2B5C16245 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9B95E5FAFFE844B68C57F936 /* Assets.xcassets */,
+				E51A9EF6F9427B0566A13BAD /* DayTracker.entitlements */,
+				76BC909EE8214269CC8A60FC /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4052BCCA90791C5C0DE9796F /* Editors */ = {
+			isa = PBXGroup;
+			children = (
+				9693D0550EEE98CE292F93E3 /* ActivityEditorView.swift */,
+				8E03CB1A655E850122F0B031 /* ClassEditorView.swift */,
+				FF88C42547B79A394CA158EA /* OccurrenceEditorView.swift */,
+				D9C78CAB1E973BD284464053 /* SubEventEditorView.swift */,
+			);
+			path = Editors;
+			sourceTree = "<group>";
+		};
+		4A7BF57E5CDF8FACEC45938A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				3DAD66562DD355BC472E237C /* AppSettings.swift */,
+				56F8F63663CF83B6CDA3AEDE /* ExportService.swift */,
+				6B0A4982702E9B8436AE74B6 /* NotificationService.swift */,
+				BAA1C885A9938E149607B8A7 /* Store.swift */,
+				74A782C2ADD1E6216B57968D /* WidgetSync.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		4E13F4982ECF03D2C42186B2 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				BE1335732D863A0FB89DC461 /* CalendarSettingsView.swift */,
+				30DC35D76747635434792E48 /* MoreSettingsViews.swift */,
+				F7E2125A7E0877C1AFE22FF5 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		553EB32EC7D119B375B01283 /* DayTracker */ = {
+			isa = PBXGroup;
+			children = (
+				B83FBBC245DE80EF2BE88D92 /* App */,
+				A778F0EB5B973DB0C0A66B09 /* Calendar */,
+				000CE754F19AAE18782EA95C /* Models */,
+				401BF062CCD500B2B5C16245 /* Resources */,
+				4A7BF57E5CDF8FACEC45938A /* Services */,
+				0FA14C8152B0437E23BA39EE /* ViewModels */,
+				0FC126932134741FC3DF074E /* Views */,
+			);
+			path = DayTracker;
+			sourceTree = "<group>";
+		};
+		578BB382F57DD62D6EAC43A6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				75BE205B853F85E8B6C4B373 /* SwiftUI.framework */,
+				B889CFED0D537D49E6D3D4E9 /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		57A08400FBBCEF73AE0B88AC /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				2EE72CF76DC168145DD92756 /* DayCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		66C1E598FCDBFE1634FAF1AA /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				22E301616C499E2D11E34DA3 /* Assets.xcassets */,
+				381DB5101E02184415EC6B91 /* DayTrackerWidgets.entitlements */,
+				7E49AF03C719B205B053C850 /* Info.plist */,
+				089EBF80DAB82E237D9A2903 /* TodayWidget.swift */,
+				36EF466A002EFEB373E9DCF5 /* TodayWidgetProvider.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		7BDC23A946BBF3482EAC88F6 /* Schedule */ = {
+			isa = PBXGroup;
+			children = (
+				435D0D62D30ABE4B3D564E9C /* DayScheduleView.swift */,
+				6A1639FF2E67461C63E488F8 /* MonthScheduleView.swift */,
+				1FBEB8625356D947F8C36B7A /* ScheduleView.swift */,
+				83313EA67240BA150D3690CC /* TimetableEditorView.swift */,
+				6510D6D7454199EAE0165ECD /* WeekScheduleView.swift */,
+			);
+			path = Schedule;
+			sourceTree = "<group>";
+		};
+		A778F0EB5B973DB0C0A66B09 /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				FBEB40800DABA10EA95F014C /* CalendarSyncService.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
+		ACAB329024A3035E5E3593AF = {
+			isa = PBXGroup;
+			children = (
+				553EB32EC7D119B375B01283 /* DayTracker */,
+				57A08400FBBCEF73AE0B88AC /* Packages */,
+				66C1E598FCDBFE1634FAF1AA /* Widgets */,
+				578BB382F57DD62D6EAC43A6 /* Frameworks */,
+				D12D79337086982A3A6E65BC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B7D527580C89F759A400FACB /* Activities */ = {
+			isa = PBXGroup;
+			children = (
+				E838C86DB816AF39783CD8D4 /* ActivitiesView.swift */,
+				1FA0522A761C6BB81378F2BE /* ActivityDetailView.swift */,
+			);
+			path = Activities;
+			sourceTree = "<group>";
+		};
+		B83FBBC245DE80EF2BE88D92 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A5499D80A37045C1339A2CEF /* DayTrackerApp.swift */,
+				698AD0B1AF3713A186A15605 /* RootView.swift */,
+				03396AD2A74CA5EE9D10E4C0 /* Router.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D12D79337086982A3A6E65BC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C421F414B8CDDD2349C4303E /* DayTracker.app */,
+				8542E189E462CA96C62FDB03 /* DayTrackerWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E044EBA33CCF93D495FE8354 /* Details */ = {
+			isa = PBXGroup;
+			children = (
+				90C64EAF9182677B98BF85A5 /* ClassOccurrenceView.swift */,
+			);
+			path = Details;
+			sourceTree = "<group>";
+		};
+		E93DABC6DECC9DEB18F7FA16 /* Today */ = {
+			isa = PBXGroup;
+			children = (
+				E2359931B5E086B743F1DCC8 /* ChecklistSection.swift */,
+				CAC3D6A6117D10445C79567F /* TodayView.swift */,
+			);
+			path = Today;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4F5E907B023F83E3AC7A3763 /* DayTrackerWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 72EF14B5EAB2976CF24F47C1 /* Build configuration list for PBXNativeTarget "DayTrackerWidgets" */;
+			buildPhases = (
+				A58160B55219AAB156D21C04 /* Sources */,
+				87CB310F1D104EB30A5A75D8 /* Resources */,
+				A71A326337FC2E03D5108DD8 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DayTrackerWidgets;
+			packageProductDependencies = (
+				FCC1E7D90131664EB7A0D5BD /* DayCore */,
+			);
+			productName = DayTrackerWidgets;
+			productReference = 8542E189E462CA96C62FDB03 /* DayTrackerWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		58E6420E365B939EA744B5B4 /* DayTracker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0FB19911B51FE25FAEE58E47 /* Build configuration list for PBXNativeTarget "DayTracker" */;
+			buildPhases = (
+				F10DE822B87C14D5F02BC99C /* Sources */,
+				56C0E836B502AED68C2467AF /* Resources */,
+				31965BEB3EB9D11706A944FD /* Frameworks */,
+				A210016AEFAD94995B9A8C57 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C6261AFD6CAAF9CBDC39F81E /* PBXTargetDependency */,
+			);
+			name = DayTracker;
+			packageProductDependencies = (
+				D059058DFE2A1BE4D097AD82 /* DayCore */,
+			);
+			productName = DayTracker;
+			productReference = C421F414B8CDDD2349C4303E /* DayTracker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3BA489BEC1734936846805FC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4F5E907B023F83E3AC7A3763 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					58E6420E365B939EA744B5B4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 47522503CC1AEF11BDBE9893 /* Build configuration list for PBXProject "DayTracker" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = ACAB329024A3035E5E3593AF;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				384B6AFA605D11B1E8CBE2FE /* XCLocalSwiftPackageReference "Packages/DayCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D12D79337086982A3A6E65BC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				58E6420E365B939EA744B5B4 /* DayTracker */,
+				4F5E907B023F83E3AC7A3763 /* DayTrackerWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		56C0E836B502AED68C2467AF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC42210FECFC50D027EFFB64 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		87CB310F1D104EB30A5A75D8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E85B52B7AC623EF5E609A6E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A58160B55219AAB156D21C04 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB4CE601F1A000AB9C6581DB /* TodayWidget.swift in Sources */,
+				E7CAE7BBEA4EF830D8556BDA /* TodayWidgetProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F10DE822B87C14D5F02BC99C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8755CD1212E21499EAF32770 /* ActivitiesListModel.swift in Sources */,
+				C2DA672A4AD12E72A0B36776 /* ActivitiesView.swift in Sources */,
+				7A30A275EC27116C509F7EC0 /* ActivityDetailView.swift in Sources */,
+				DFE5C52493266537F462EF7B /* ActivityEditorView.swift in Sources */,
+				1B403CD7E8BCA833C1ACBD0A /* AppSettings.swift in Sources */,
+				DB8A04E9A10FF9C98B7A044E /* CalendarSettingsView.swift in Sources */,
+				88BFE808C148834983DF4A06 /* CalendarSyncService.swift in Sources */,
+				2C11004149471558AD66A0FE /* ChecklistSection.swift in Sources */,
+				A2E0EC1B5CADF3A7C336201D /* ClassEditorView.swift in Sources */,
+				9A1092B2AD9A798846E4579B /* ClassOccurrenceView.swift in Sources */,
+				D397A75418306FF389DA72B6 /* Components.swift in Sources */,
+				F9B44E965E5F58CD7A6868BA /* DayScheduleView.swift in Sources */,
+				9F090CB55CBCEFF192FD045F /* DayTrackerApp.swift in Sources */,
+				1C94F6F36A41B745C1A4F2C0 /* ExportService.swift in Sources */,
+				B492099720069823726D05C8 /* Models.swift in Sources */,
+				CA51A0A13E57E87BD04C6628 /* MonthScheduleView.swift in Sources */,
+				4DF4A7FC35E42DF9D840F22F /* MoreSettingsViews.swift in Sources */,
+				9C576B09DAC632DF15754C55 /* NotificationService.swift in Sources */,
+				5F1F9FB57687F7ABBEF4C036 /* OccurrenceEditorView.swift in Sources */,
+				4B75CE36EB9AA5FE5E359A37 /* RootView.swift in Sources */,
+				5CD3B725848993EF1AE1DB2C /* Router.swift in Sources */,
+				7E7A56AC75F6AAF017A52FF4 /* ScheduleView.swift in Sources */,
+				9E48FE119BCB24B3AE6DB9F4 /* SettingsView.swift in Sources */,
+				BBCD22CA5A3A4DFBF281FBA2 /* Store.swift in Sources */,
+				60994E4AA99237F83958221D /* SubEventEditorView.swift in Sources */,
+				09999253110FE7C89B1A51B1 /* Theme.swift in Sources */,
+				747AB6F3AFB496C74514A257 /* TimelineViews.swift in Sources */,
+				40B813755CE108D138C8643F /* TimetableEditorView.swift in Sources */,
+				C12B83E5D5A85C500B2E7E27 /* TodaySummary.swift in Sources */,
+				900E425F2EAE2FE31722D2A6 /* TodayView.swift in Sources */,
+				8A50A0810FB381992ACADDB7 /* WeekLayout.swift in Sources */,
+				2F29E104D77BE693452B7C6C /* WeekScheduleView.swift in Sources */,
+				473FAA68A6035DA71B1D345E /* WidgetSync.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C6261AFD6CAAF9CBDC39F81E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4F5E907B023F83E3AC7A3763 /* DayTrackerWidgets */;
+			targetProxy = 3B6830F245D17ADAB20AF339 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1DBEEC06999467724E7C78DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = DayTracker/Resources/DayTracker.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DayTracker/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.calendar1000.daytracker;
+				PRODUCT_NAME = DayTracker;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		543705F5D67D528CF8E583BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Widgets/DayTrackerWidgets.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.calendar1000.daytracker.widgets;
+				PRODUCT_NAME = DayTrackerWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		651C8C88F295B3478F046409 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP_ID = group.com.calendar1000.daytracker;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A673A38B7F613824661A6261 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Widgets/DayTrackerWidgets.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.calendar1000.daytracker.widgets;
+				PRODUCT_NAME = DayTrackerWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		ACE043CD8B696E2D535E0EDB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = DayTracker/Resources/DayTracker.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DayTracker/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.calendar1000.daytracker;
+				PRODUCT_NAME = DayTracker;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FD2C5D8215CDA05504774170 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP_ID = group.com.calendar1000.daytracker;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0FB19911B51FE25FAEE58E47 /* Build configuration list for PBXNativeTarget "DayTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DBEEC06999467724E7C78DC /* Debug */,
+				ACE043CD8B696E2D535E0EDB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		47522503CC1AEF11BDBE9893 /* Build configuration list for PBXProject "DayTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD2C5D8215CDA05504774170 /* Debug */,
+				651C8C88F295B3478F046409 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		72EF14B5EAB2976CF24F47C1 /* Build configuration list for PBXNativeTarget "DayTrackerWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				543705F5D67D528CF8E583BB /* Debug */,
+				A673A38B7F613824661A6261 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		384B6AFA605D11B1E8CBE2FE /* XCLocalSwiftPackageReference "Packages/DayCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DayCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D059058DFE2A1BE4D097AD82 /* DayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DayCore;
+		};
+		FCC1E7D90131664EB7A0D5BD /* DayCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DayCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3BA489BEC1734936846805FC /* Project object */;
+}
